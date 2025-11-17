@@ -248,7 +248,7 @@ app.get('/api/estadisticas', (req, res) => {
 });
 
 // Iniciar servidor
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 ArreglaMax API corriendo en http://localhost:${PORT}`);
   console.log(`📊 Base de datos inicializada`);
 });
