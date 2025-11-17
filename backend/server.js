@@ -236,9 +236,9 @@ app.get('/api/estadisticas', (req, res) => {
   try {
     const stats = {
       total_servicios: db.prepare('SELECT COUNT(*) as count FROM servicios').get().count,
-      servicios_pendientes: db.prepare('SELECT COUNT(*) as count FROM servicios WHERE estado = "pendiente"').get().count,
-      servicios_asignados: db.prepare('SELECT COUNT(*) as count FROM servicios WHERE estado = "asignado"').get().count,
-      servicios_completados: db.prepare('SELECT COUNT(*) as count FROM servicios WHERE estado = "completado"').get().count,
+      servicios_pendientes: db.prepare("SELECT COUNT(*) as count FROM servicios WHERE estado = 'pendiente'").get().count,
+      servicios_asignados: db.prepare("SELECT COUNT(*) as count FROM servicios WHERE estado = 'asignado'").get().count,
+      servicios_completados: db.prepare("SELECT COUNT(*) as count FROM servicios WHERE estado = 'completado'").get().count,
       total_tecnicos: db.prepare('SELECT COUNT(*) as count FROM tecnicos').get().count,
     };
     res.json(stats);
